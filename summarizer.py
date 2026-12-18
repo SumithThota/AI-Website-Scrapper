@@ -20,7 +20,7 @@ def summarizefun(weburl):
     },
     json={
       "model": "mistralai/mistral-nemo",
-      "input": f"Summarize this Website I am giving scrapped content from request library. This is the website {scrape_site(weburl)}"
+      "input": f"Summarize the website using the scraped content provided below. Write the summary in plain text only. Do not use Markdown, headings, bullet points, numbered lists, or formatting. Include only information supported by the scraped content.Scraped content:{scrape_site(weburl)}"
     }
   )
     response.raise_for_status()
