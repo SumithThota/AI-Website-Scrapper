@@ -7,6 +7,9 @@ from webscrapper import scrape_site
 load_dotenv()
 api_key=os.getenv("OPENROUTER_API_KEY")
 
+if not api_key:
+  raise ValueError("OPENROUTER_API_KEY is missing")
+
 def summarizefun(weburl):
     response = requests.post(
     url="https://openrouter.ai/api/v1/responses",
@@ -20,7 +23,7 @@ def summarizefun(weburl):
       "input": f"Summarize this Website I am giving scrapped content from request library. This is the website {scrape_site(weburl)}"
     }
   )
-
+    response.raise_for_status()
     data = response.json()
     return data["output"][0]["content"][0]["text"]
 
