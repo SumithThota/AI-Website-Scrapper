@@ -8,6 +8,7 @@ Enter a website URL to scrape its page content and generate a plain-text summary
 
 - Python 3.10 or later
 - An [OpenRouter API key](https://openrouter.ai/keys)
+- I have Used Mistral over here, You can opt to any Free AI
 
 ### Setup
 
@@ -69,3 +70,4 @@ The app is deployed on Vercel:
 - Public source repository: <https://github.com/SumithThota/AI-Website-Scrapper>
 
 To deploy your own copy on Vercel, import the GitHub repository as a Vercel project and add `OPENROUTER_API_KEY` under **Project Settings → Environment Variables**. Set it for the environments you use, then redeploy. Do not put the API key in frontend code or commit it to the repository.
+## Author: Sumith Thota
